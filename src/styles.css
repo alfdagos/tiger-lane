@@ -1,42 +1,17 @@
-/*
- * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
- * - Keep every @import in this top block, above @theme and the rest of the file. Install an
- *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
- *   build resolves @import from the filesystem. Load those with a <link> in the head() of
- *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
- */
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
 
-/*
- * Design system definition.
- *
- * The design lives in this file: oklch color tokens on the shadcn variables
- * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
- * new tokens as needed, font tokens, and custom styles and animations.
- *
- * The @theme inline block maps CSS custom properties to Tailwind utility
- * classes (e.g. --color-primary -> bg-primary, text-primary).
- *
- * The :root and .dark blocks define the actual color values using oklch.
- * All colors MUST use oklch format.
- *
- * To add a new semantic color:
- * 1. Add the variable to :root (light value) and .dark (dark value)
- * 2. Register it in @theme inline as --color-<name>: var(--<name>)
- */
+/* LANE – Swim Coach design system. Dark ("bordo vasca di notte") is the main theme; .light is "modalità giorno". */
 
 @theme inline {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 4px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
   --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 12px);
-  --radius-4xl: calc(var(--radius) + 16px);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -70,87 +45,189 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Brand palette */
+  --color-abyss: var(--abyss);
+  --color-deck: var(--deck);
+  --color-tile: var(--tile);
+  --color-pool: var(--pool);
+  --color-pool-deep: var(--pool-deep);
+  --color-pool-light: var(--pool-light);
+  --color-chlorine: var(--chlorine);
+  --color-lane-yellow: var(--lane-yellow);
+  --color-lane-red: var(--lane-red);
+  --color-kelp: var(--kelp);
+  --color-zone-1: var(--kelp);
+  --color-zone-2: var(--pool-light);
+  --color-zone-3: var(--pool);
+  --color-zone-4: var(--lane-yellow);
+  --color-zone-5: var(--lane-red);
+
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
+  --radius: 14px;
+  --abyss: oklch(0.132 0.01 242.7);
+  --deck: oklch(0.192 0.016 244.7);
+  --tile: oklch(0.242 0.023 243.6);
+  --pool: oklch(0.773 0.127 231.1);
+  --pool-deep: oklch(0.603 0.147 243.5);
+  --pool-light: oklch(0.895 0.06 227.8);
+  --chlorine: oklch(0.981 0.008 228.9);
+  --lane-yellow: oklch(0.879 0.162 90.9);
+  --lane-red: oklch(0.676 0.213 19.8);
+  --kelp: oklch(0.774 0.148 167.3);
+
+  --background: var(--abyss);
+  --foreground: var(--chlorine);
+  --card: var(--deck);
+  --card-foreground: var(--chlorine);
+  --popover: var(--deck);
+  --popover-foreground: var(--chlorine);
+  --primary: var(--pool);
+  --primary-foreground: var(--abyss);
+  --secondary: var(--tile);
+  --secondary-foreground: var(--chlorine);
+  --muted: var(--tile);
+  --muted-foreground: oklch(0.704 0.029 236.4);
+  --accent: var(--tile);
+  --accent-foreground: var(--pool-light);
+  --destructive: var(--lane-red);
+  --destructive-foreground: var(--abyss);
+  --border: var(--tile);
+  --input: var(--tile);
+  --ring: var(--pool);
+  --chart-1: var(--kelp);
+  --chart-2: var(--pool-light);
+  --chart-3: var(--pool);
+  --chart-4: var(--lane-yellow);
+  --chart-5: var(--lane-red);
+  --sidebar: var(--deck);
+  --sidebar-foreground: var(--chlorine);
+  --sidebar-primary: var(--pool);
+  --sidebar-primary-foreground: var(--abyss);
+  --sidebar-accent: var(--tile);
+  --sidebar-accent-foreground: var(--chlorine);
+  --sidebar-border: var(--tile);
+  --sidebar-ring: var(--pool);
+  --tile-line: oklch(0.242 0.023 243.6 / 45%);
+  --glow: 0 0 0 1px color-mix(in oklab, var(--primary) 60%, transparent), 0 0 24px -4px color-mix(in oklab, var(--primary) 55%, transparent);
+  color-scheme: dark;
 }
 
-.dark {
-  color-scheme: dark;
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: oklch(0.208 0.042 265.755);
-  --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
+.light {
+  color-scheme: light;
+  --background: var(--chlorine);
+  --foreground: var(--abyss);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--abyss);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--abyss);
+  --primary: var(--pool-deep);
+  --primary-foreground: var(--chlorine);
+  --secondary: oklch(0.924 0.016 233);
+  --secondary-foreground: var(--abyss);
+  --muted: oklch(0.924 0.016 233);
+  --muted-foreground: oklch(0.461 0.028 236.6);
+  --accent: oklch(0.924 0.016 233);
+  --accent-foreground: var(--pool-deep);
+  --border: oklch(0.88 0.02 233);
+  --input: oklch(0.88 0.02 233);
+  --ring: var(--pool-deep);
+  --sidebar: oklch(1 0 0);
+  --sidebar-foreground: var(--abyss);
+  --sidebar-border: oklch(0.88 0.02 233);
+  --sidebar-accent: oklch(0.924 0.016 233);
+  --sidebar-accent-foreground: var(--abyss);
+  --tile-line: oklch(0.75 0.03 233 / 35%);
 }
 
 @layer base {
   * {
     border-color: var(--color-border);
   }
-
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+@utility tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@utility bg-tiles {
+  background-image:
+    linear-gradient(var(--tile-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--tile-line) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+@utility shadow-glow {
+  box-shadow: var(--glow);
+}
+
+@keyframes wave-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@utility animate-wave {
+  animation: wave-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes caustic-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-4%, 3%, 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@utility caustics {
+  pointer-events: none;
+  background-image:
+    radial-gradient(ellipse 30% 18% at 20% 30%, color-mix(in oklab, var(--pool) 22%, transparent), transparent 70%),
+    radial-gradient(ellipse 22% 14% at 70% 20%, color-mix(in oklab, var(--pool-light) 18%, transparent), transparent 70%),
+    radial-gradient(ellipse 26% 16% at 55% 75%, color-mix(in oklab, var(--pool) 16%, transparent), transparent 70%),
+    radial-gradient(ellipse 18% 12% at 85% 65%, color-mix(in oklab, var(--pool-light) 14%, transparent), transparent 70%);
+  animation: caustic-drift 9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
