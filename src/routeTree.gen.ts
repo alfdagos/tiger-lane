@@ -11,8 +11,13 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AllenamentiRouteImport } from './routes/allenamenti'
+import { Route as DesignSystemRouteImport } from './routes/design-system'
 import { Route as GeneraRouteImport } from './routes/genera'
 import { Route as OnboardingRouteImport } from './routes/onboarding'
+import { Route as ProfiloRouteImport } from './routes/profilo'
+import { Route as ProgressiRouteImport } from './routes/progressi'
+import { Route as AllenamentoIdRouteImport } from './routes/allenamento.$id'
+import { Route as VascaIdRouteImport } from './routes/vasca.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -22,6 +27,11 @@ const IndexRoute = IndexRouteImport.update({
 const AllenamentiRoute = AllenamentiRouteImport.update({
   id: '/allenamenti',
   path: '/allenamenti',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DesignSystemRoute = DesignSystemRouteImport.update({
+  id: '/design-system',
+  path: '/design-system',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GeneraRoute = GeneraRouteImport.update({
@@ -34,39 +44,107 @@ const OnboardingRoute = OnboardingRouteImport.update({
   path: '/onboarding',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProfiloRoute = ProfiloRouteImport.update({
+  id: '/profilo',
+  path: '/profilo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProgressiRoute = ProgressiRouteImport.update({
+  id: '/progressi',
+  path: '/progressi',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AllenamentoIdRoute = AllenamentoIdRouteImport.update({
+  id: '/allenamento/$id',
+  path: '/allenamento/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VascaIdRoute = VascaIdRouteImport.update({
+  id: '/vasca/$id',
+  path: '/vasca/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/allenamenti': typeof AllenamentiRoute
+  '/design-system': typeof DesignSystemRoute
   '/genera': typeof GeneraRoute
   '/onboarding': typeof OnboardingRoute
+  '/profilo': typeof ProfiloRoute
+  '/progressi': typeof ProgressiRoute
+  '/allenamento/$id': typeof AllenamentoIdRoute
+  '/vasca/$id': typeof VascaIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/allenamenti': typeof AllenamentiRoute
+  '/design-system': typeof DesignSystemRoute
   '/genera': typeof GeneraRoute
   '/onboarding': typeof OnboardingRoute
+  '/profilo': typeof ProfiloRoute
+  '/progressi': typeof ProgressiRoute
+  '/allenamento/$id': typeof AllenamentoIdRoute
+  '/vasca/$id': typeof VascaIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/allenamenti': typeof AllenamentiRoute
+  '/design-system': typeof DesignSystemRoute
   '/genera': typeof GeneraRoute
   '/onboarding': typeof OnboardingRoute
+  '/profilo': typeof ProfiloRoute
+  '/progressi': typeof ProgressiRoute
+  '/allenamento/$id': typeof AllenamentoIdRoute
+  '/vasca/$id': typeof VascaIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/allenamenti' | '/genera' | '/onboarding'
+  fullPaths:
+    | '/'
+    | '/allenamenti'
+    | '/design-system'
+    | '/genera'
+    | '/onboarding'
+    | '/profilo'
+    | '/progressi'
+    | '/allenamento/$id'
+    | '/vasca/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/allenamenti' | '/genera' | '/onboarding'
-  id: '__root__' | '/' | '/allenamenti' | '/genera' | '/onboarding'
+  to:
+    | '/'
+    | '/allenamenti'
+    | '/design-system'
+    | '/genera'
+    | '/onboarding'
+    | '/profilo'
+    | '/progressi'
+    | '/allenamento/$id'
+    | '/vasca/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/allenamenti'
+    | '/design-system'
+    | '/genera'
+    | '/onboarding'
+    | '/profilo'
+    | '/progressi'
+    | '/allenamento/$id'
+    | '/vasca/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AllenamentiRoute: typeof AllenamentiRoute
+  DesignSystemRoute: typeof DesignSystemRoute
   GeneraRoute: typeof GeneraRoute
   OnboardingRoute: typeof OnboardingRoute
+  ProfiloRoute: typeof ProfiloRoute
+  ProgressiRoute: typeof ProgressiRoute
+  AllenamentoIdRoute: typeof AllenamentoIdRoute
+  VascaIdRoute: typeof VascaIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -85,6 +163,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AllenamentiRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/design-system': {
+      id: '/design-system'
+      path: '/design-system'
+      fullPath: '/design-system'
+      preLoaderRoute: typeof DesignSystemRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/genera': {
       id: '/genera'
       path: '/genera'
@@ -99,14 +184,47 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OnboardingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/profilo': {
+      id: '/profilo'
+      path: '/profilo'
+      fullPath: '/profilo'
+      preLoaderRoute: typeof ProfiloRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/progressi': {
+      id: '/progressi'
+      path: '/progressi'
+      fullPath: '/progressi'
+      preLoaderRoute: typeof ProgressiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/allenamento/$id': {
+      id: '/allenamento/$id'
+      path: '/allenamento/$id'
+      fullPath: '/allenamento/$id'
+      preLoaderRoute: typeof AllenamentoIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vasca/$id': {
+      id: '/vasca/$id'
+      path: '/vasca/$id'
+      fullPath: '/vasca/$id'
+      preLoaderRoute: typeof VascaIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AllenamentiRoute: AllenamentiRoute,
+  DesignSystemRoute: DesignSystemRoute,
   GeneraRoute: GeneraRoute,
   OnboardingRoute: OnboardingRoute,
+  ProfiloRoute: ProfiloRoute,
+  ProgressiRoute: ProgressiRoute,
+  AllenamentoIdRoute: AllenamentoIdRoute,
+  VascaIdRoute: VascaIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
