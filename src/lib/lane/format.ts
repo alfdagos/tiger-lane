@@ -21,7 +21,8 @@ export function parseTime(v: string): number | null {
   const t = v.trim();
   if (!t) return null;
   const parts = t.split(":").map((p) => Number(p));
-  if (parts.some((p) => Number.isNaN(p) || p < 0)) return null;
+  if (parts.some((p) => !Number.isFinite(p) || p < 0)) return null;
+  if (parts.length === 2 && ((parts[1] ?? 0) >= 60 || t.split(":").some((part) => !part.trim()))) return null;
   if (parts.length === 1) return parts[0] ?? null;
   if (parts.length === 2) return (parts[0] ?? 0) * 60 + (parts[1] ?? 0);
   return null;

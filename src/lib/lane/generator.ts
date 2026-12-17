@@ -46,11 +46,13 @@ export function sendOffFor(distance: number, zone: Zone, cssPer100: number, rpe 
   return round5((distance / 100) * paceForZone(cssPer100, zone) + rest);
 }
 
-function allowedStrokes(params: WorkoutParams): Stroke[] {
+export function allowedStrokes(params: WorkoutParams): Stroke[] {
   const allowed = params.strokes.filter(
     (stroke) =>
       !(params.limitations.includes("ginocchia") && stroke === "RA") &&
-      !(params.limitations.includes("no_delfino") && stroke === "DF"),
+      !(params.limitations.includes("no_delfino") && stroke === "DF") &&
+      !(params.limitations.includes("spalle") && stroke === "DF") &&
+      !(stroke === "MX" && (params.limitations.length > 0 || !["SL", "DO", "RA", "DF"].every((value) => params.strokes.includes(value as Stroke)))),
   );
   return allowed.length > 0 ? allowed : ["SL"];
 }
@@ -70,7 +72,7 @@ function makeSet(
     distance: roundPool(distance, params.pool),
     stroke,
     zone,
-    sendOff: sendOffFor(distance, zone, params.cssPer100, params.rpe),
+    sendOff: sendOffFor(roundPool(distance, params.pool), zone, params.cssPer100, params.rpe),
     restSec: Math.round(REST[zone]),
     equipment: extras.equipment ?? [],
     ...("drillId" in extras ? { drillId: extras.drillId } : {}),
@@ -168,7 +170,7 @@ export function generateWorkout(params: WorkoutParams): Workout {
   const durationSec = params.durationMin * 60;
   const estimatedByTime = roundPool((durationSec * 100) / (params.cssPer100 * 1.3), params.pool);
   const targetDistance = params.lock === "distance" ? params.maxDistance : Math.min(params.maxDistance, estimatedByTime);
-  const baseZone = clampZone(GOAL_ZONE[params.goal] + (params.rpe >= 9 ? 1 : params.rpe <= 2 ? -1 : 0));
+  const baseZone = clampZone(Math.min(params.level === "principiante" ? 3 : 5, GOAL_ZONE[params.goal] + (params.rpe >= 9 ? 1 : params.rpe <= 2 ? -1 : 0)));
   const drillRatio = params.goal === "tecnica" ? 0.18 : 0.12;
   const ratios: Record<BlockKind, number> = {
     warmup: 0.18,
@@ -249,6 +251,7 @@ export function generateWorkout(params: WorkoutParams): Workout {
   const main = emptyBlock("main");
   const mainUsed: Budget = { meters: 0, seconds: 0 };
   const mainBudget = budgetFor("main");
+  const maxRepDistance = params.level === "principiante" ? 100 : params.level === "intermedio" ? 400 : 1000;
   const pattern = choosePattern(params, strokes, seed);
   for (let cycle = 0; cycle < 2; cycle += 1) {
     let added = false;
@@ -262,8 +265,8 @@ export function generateWorkout(params: WorkoutParams): Workout {
       const equipment = pattern.id === "swim-pull" && params.equipment.includes("pullbuoy") ? ["pullbuoy" as Equipment] : [];
       added = addSet(
         main,
-        makeSet(`main-${cycle}-${index}`, row.reps, row.dist, stroke, zone, params, {
-          notes: row.note,
+        makeSet(`main-${cycle}-${index}`, row.reps, Math.min(row.dist, maxRepDistance), stroke, zone, params, {
+          ...(row.note ? { notes: row.note } : {}),
           patternId: pattern.id,
           equipment,
         }),
@@ -272,6 +275,11 @@ export function generateWorkout(params: WorkoutParams): Workout {
       ) || added;
     });
     if (!added) break;
+  }
+  // Small volumes must still contain a main set, even when a selected pattern is too long.
+  if (main.sets.length === 0) {
+    const distance = Math.min(100, Math.floor(mainBudget.meters / params.pool) * params.pool);
+    if (distance >= params.pool) addSet(main, makeSet("main-fallback", 8, distance, mainStroke, baseZone, params), mainBudget, mainUsed);
   }
   commit(main, mainUsed);
 
@@ -318,7 +326,9 @@ export function regenerateWorkoutBlock(workout: Workout, blockId: string): Worko
   const blocks = workout.blocks.map((block) =>
     block.id === blockId ? { ...replacement, id: block.id, title: block.title } : block,
   );
-  return recalculateWorkout({ ...workout, blocks });
+  const candidate = recalculateWorkout({ ...workout, blocks, params: { ...workout.params, seed: (workout.params.seed ?? 1) + index * 97 + 31 } });
+  // An edited neighbouring block must never let regeneration break the global limits.
+  return workoutValidationError(candidate) ? workout : candidate;
 }
 
 export const workoutGenerator: WorkoutProvider = {
@@ -327,3 +337,19 @@ export const workoutGenerator: WorkoutProvider = {
     return generateWorkout(params);
   },
 };
+
+/** One invariant boundary for generated, edited and regenerated workouts. */
+export function workoutValidationError(workout: Workout): string | null {
+  const { params } = workout;
+  if (workout.totalDistance > params.maxDistance) return `Supera il limite di ${params.maxDistance.toLocaleString("it-IT")} m`;
+  if (workout.estDurationSec > params.durationMin * 60) return `Supera il limite di ${params.durationMin} minuti`;
+  const strokes = allowedStrokes(params);
+  for (const set of workout.blocks.flatMap((block) => block.sets)) {
+    if (!Number.isInteger(set.reps) || set.reps < 1) return "Le ripetute devono essere un numero intero positivo";
+    if (set.distance < params.pool || set.distance % params.pool !== 0) return `La distanza deve essere un multiplo di ${params.pool} m`;
+    if (!Number.isFinite(set.sendOff) || set.sendOff < 5 || set.sendOff % 5 !== 0) return "La ripartenza deve essere un multiplo di 5 secondi";
+    if (!Number.isFinite(set.restSec) || set.restSec < 0) return "Il recupero non può essere negativo";
+    if (!strokes.includes(set.stroke)) return "Questo stile è escluso dalle preferenze o limitazioni";
+  }
+  return null;
+}

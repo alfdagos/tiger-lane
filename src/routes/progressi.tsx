@@ -9,6 +9,7 @@ import { monthlyMeters, strokeTotals, weeklyMeters, zoneTotals } from "@/lib/lan
 import type { RecordDistance } from "@/lib/lane/types";
 
 export const Route = createFileRoute("/progressi")({
+  validateSearch: (search: Record<string, unknown>): { period?: string } => typeof search["period"] === "string" ? { period: search["period"] } : {},
   head: () => ({ meta: [
     { title: "Progressi nel nuoto – LANE" },
     { name: "description", content: "Metri, zone di intensità, stili, andamento CSS e record personali in un'unica visione." },
@@ -25,7 +26,10 @@ const zoneBg = { 1: "bg-kelp", 2: "bg-pool-light", 3: "bg-pool", 4: "bg-lane-yel
 
 function ProgressPage() {
   const { state } = useLane();
-  const [period, setPeriod] = useState<"settimane" | "mesi">("settimane");
+  const search = Route.useSearch();
+  const navigate = Route.useNavigate();
+  const period = search.period === "mesi" ? "mesi" : "settimane";
+  const setPeriod = (period: string) => { void navigate({ search: (previous) => ({ ...previous, period }) }); };
   const bars = period === "settimane" ? weeklyMeters(state.sessions) : monthlyMeters(state.sessions);
   const maxBar = Math.max(1, ...bars.map((bar) => bar.meters));
   const zones = zoneTotals(state.sessions);

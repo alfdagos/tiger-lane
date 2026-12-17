@@ -1,6 +1,6 @@
 import { Info, Pencil, Repeat2 } from "lucide-react";
 import { drillById } from "@/lib/lane/drills";
-import { fmtTime } from "@/lib/lane/format";
+import { fmtDist, fmtTime } from "@/lib/lane/format";
 import { equipmentLabel } from "@/lib/lane/labels";
 import type { PoolLength, Settings, WorkoutSet } from "@/lib/lane/types";
 import { ZoneBadge } from "./signature";
@@ -28,7 +28,7 @@ export function SetCard({ set, pool, units = "m", onEdit, onDrill, live = false 
             <ZoneBadge zone={set.zone} />
           </div>
           <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
-            <span className="font-mono text-pool-light">{total.toLocaleString("it-IT")} {units === "yd" ? "m" : "m"}</span>
+            <span className="font-mono text-pool-light">{fmtDist(total, units)}</span>
             <span className="inline-flex items-center gap-1"><Repeat2 className="h-3.5 w-3.5" />{laps} {laps === 1 ? "vasca" : "vasche"} / rip.</span>
             <span>Rip. {set.restSec}″</span>
           </div>

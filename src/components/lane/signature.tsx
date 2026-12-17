@@ -217,9 +217,9 @@ export function PageHeader({ eyebrow, title, description, action }: {
 
 export function Metric({ label, value, detail, accent = false }: { label: string; value: string; detail?: string; accent?: boolean }) {
   return (
-    <div className="rounded-[14px] border border-tile bg-deck/70 p-4">
+    <div className="min-w-0 rounded-[14px] border border-tile bg-deck/70 p-3 sm:p-4">
       <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{label}</p>
-      <p className={cn("mt-2 font-mono text-xl font-bold tracking-tight", accent ? "text-pool" : "text-foreground")}>{value}</p>
+      <p className={cn("mt-2 font-mono text-[clamp(0.9rem,2.8vw,1.25rem)] font-bold tracking-tight", accent ? "text-pool" : "text-foreground")}>{value}</p>
       {detail && <p className="mt-1 text-xs text-muted-foreground">{detail}</p>}
     </div>
   );

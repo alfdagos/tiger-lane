@@ -9,7 +9,7 @@ import { IntensityBar, LaneLine, Metric, ZoneBadge } from "@/components/lane/sig
 import { drillById } from "@/lib/lane/drills";
 import { fmtDist, fmtDuration, fmtTime } from "@/lib/lane/format";
 import { goalLabel, STROKES, ZONES } from "@/lib/lane/labels";
-import { recalculateWorkout, regenerateWorkoutBlock } from "@/lib/lane/generator";
+import { recalculateWorkout, regenerateWorkoutBlock, workoutValidationError } from "@/lib/lane/generator";
 import type { Stroke, WorkoutSet, Zone } from "@/lib/lane/types";
 
 export const Route = createFileRoute("/allenamento/$id")({
@@ -56,14 +56,8 @@ function WorkoutDetailPage() {
       ...workout,
       blocks: workout.blocks.map((block) => block.id === editing.blockId ? { ...block, sets: block.sets.map((set) => set.id === editing.set.id ? editing.set : set) } : block),
     });
-    if (candidate.totalDistance > workout.params.maxDistance) {
-      toast.error(`Supera il limite di ${workout.params.maxDistance.toLocaleString("it-IT")} m`);
-      return;
-    }
-    if (candidate.estDurationSec > workout.params.durationMin * 60) {
-      toast.error(`Supera il limite di ${workout.params.durationMin} minuti`);
-      return;
-    }
+    const error = workoutValidationError(candidate);
+    if (error) { toast.error(error); return; }
     updateWorkout(candidate);
     setEditing(null);
     toast.success("Serie aggiornata");
@@ -90,7 +84,7 @@ function WorkoutDetailPage() {
 
       <div className="mt-8 space-y-7">
         {workout.blocks.map((block, blockIndex) => <section key={block.id} className="animate-wave" style={{ animationDelay: `${blockIndex * 60}ms` }}>
-          <div className="mb-3 flex items-end justify-between gap-3"><div><p className="font-mono text-[10px] uppercase tracking-widest text-pool">Blocco {String(blockIndex + 1).padStart(2, "0")}</p><h2 className="mt-1 font-display text-3xl font-semibold">{block.title}</h2></div><div className="flex items-center gap-3"><span className="font-mono text-xs text-muted-foreground">{block.sets.reduce((sum, set) => sum + set.reps * set.distance, 0).toLocaleString("it-IT")} m</span><button type="button" onClick={() => { updateWorkout(regenerateWorkoutBlock(workout, block.id)); toast.success(`${block.title} rigenerato`); }} className="flex min-h-11 items-center gap-2 rounded-[12px] border border-tile px-3 text-xs text-muted-foreground hover:border-pool hover:text-pool" aria-label={`Rigenera ${block.title}`}><RefreshCw className="h-4 w-4" /><span className="hidden sm:inline">Rigenera</span></button></div></div>
+          <div className="mb-3 flex items-end justify-between gap-3"><div><p className="font-mono text-[10px] uppercase tracking-widest text-pool">Blocco {String(blockIndex + 1).padStart(2, "0")}</p><h2 className="mt-1 font-display text-3xl font-semibold">{block.title}</h2></div><div className="flex items-center gap-3"><span className="font-mono text-xs text-muted-foreground">{block.sets.reduce((sum, set) => sum + set.reps * set.distance, 0).toLocaleString("it-IT")} m</span><button type="button" onClick={() => { const regenerated = regenerateWorkoutBlock(workout, block.id); if (regenerated === workout) { toast.error("Nessuna variante compatibile con i limiti attuali"); return; } updateWorkout(regenerated); toast.success(`${block.title} rigenerato`); }} className="flex min-h-11 items-center gap-2 rounded-[12px] border border-tile px-3 text-xs text-muted-foreground hover:border-pool hover:text-pool" aria-label={`Rigenera ${block.title}`}><RefreshCw className="h-4 w-4" /><span className="hidden sm:inline">Rigenera</span></button></div></div>
           <LaneLine className="mb-3 opacity-60" />
           <div className="space-y-3">{block.sets.map((set) => <SetCard key={set.id} set={set} pool={workout.params.pool} units={state.settings.units} onDrill={setDrillId} onEdit={() => setEditing({ blockId: block.id, set: { ...set } })} />)}</div>
         </section>)}

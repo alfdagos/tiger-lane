@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## LANE architecture
+- Keep local workout rules and their validation in src/lib/lane behind WorkoutProvider so a future server-side provider can replace them without changing screens.
+- Keep localStorage access inside LaneProvider effects; defer demo data and rendering until hydration to prevent time/random server-client mismatches.
+- Home-screen installation is manifest-only; do not add an offline app-shell worker unless offline use is explicitly requested.

@@ -8,6 +8,12 @@ import { GOALS, goalLabel } from "@/lib/lane/labels";
 import type { CompletedSession, Goal, Workout } from "@/lib/lane/types";
 
 export const Route = createFileRoute("/allenamenti")({
+  validateSearch: (search: Record<string, unknown>): { tab?: string; goal?: string; distance?: string; period?: string } => ({
+    ...(typeof search["tab"] === "string" ? { tab: search["tab"] } : {}),
+    ...(typeof search["goal"] === "string" ? { goal: search["goal"] } : {}),
+    ...(typeof search["distance"] === "string" ? { distance: search["distance"] } : {}),
+    ...(typeof search["period"] === "string" ? { period: search["period"] } : {}),
+  }),
   head: () => ({ meta: [
     { title: "Allenamenti e piani – LANE" },
     { name: "description", content: "Storico delle sessioni, allenamenti preferiti e calendario dei piani di nuoto multi-settimana." },
@@ -24,10 +30,16 @@ const selectClass = "min-h-11 rounded-[12px] border border-tile bg-deck px-3 tex
 
 function WorkoutsPage() {
   const { state, toggleFavorite } = useLane();
-  const [tab, setTab] = useState<Tab>("storico");
-  const [goal, setGoal] = useState<"tutti" | Goal>("tutti");
-  const [distance, setDistance] = useState("tutte");
-  const [period, setPeriod] = useState("tutti");
+  const search = Route.useSearch();
+  const navigate = Route.useNavigate();
+  const tab = (["storico", "salvati", "piani", "preferiti"].includes(search.tab ?? "") ? search.tab : "storico") as Tab;
+  const goal = GOALS.some((goal) => goal.value === search.goal) ? search.goal : "tutti";
+  const distance = ["corti", "medi", "lunghi"].includes(search.distance ?? "") ? search.distance : "tutte";
+  const period = ["7", "30"].includes(search.period ?? "") ? search.period : "tutti";
+  const setTab = (tab: Tab) => { void navigate({ search: (previous) => ({ ...previous, tab }) }); };
+  const setGoal = (goal: string) => { void navigate({ search: (previous) => ({ ...previous, goal }) }); };
+  const setDistance = (distance: string) => { void navigate({ search: (previous) => ({ ...previous, distance }) }); };
+  const setPeriod = (period: string) => { void navigate({ search: (previous) => ({ ...previous, period }) }); };
   const [expanded, setExpanded] = useState<string | null>(null);
 
   const inDistance = (meters: number) => distance === "tutte" || (distance === "corti" && meters < 2000) || (distance === "medi" && meters >= 2000 && meters <= 3000) || (distance === "lunghi" && meters > 3000);
@@ -37,7 +49,7 @@ function WorkoutsPage() {
     return new Date(iso) >= cutoff;
   };
   const sessions = useMemo(() => state.sessions.filter((session) => (goal === "tutti" || session.goal === goal) && inDistance(session.distance) && inPeriod(session.date)), [state.sessions, goal, distance, period]);
-  const saved = state.workouts.filter((workout) => (goal === "tutti" || workout.params.goal === goal) && inDistance(workout.totalDistance) && inPeriod(workout.createdAt) && (tab !== "preferiti" || workout.favorite));
+  const saved = state.workouts.filter((workout) => (goal === "tutti" || workout.params.goal === goal) && inDistance(workout.totalDistance) && inPeriod(workout.createdAt) && (tab === "preferiti" ? workout.favorite : workout.saved));
 
   return (
     <div>
@@ -49,7 +61,7 @@ function WorkoutsPage() {
         <Chip selected={tab === "preferiti"} onClick={() => setTab("preferiti")}><Heart className="h-4 w-4" />Preferiti</Chip>
       </div>
 
-      {tab !== "piani" && <div className="mb-6 grid grid-cols-3 gap-2 rounded-[14px] border border-tile bg-deck/60 p-3">
+      {tab !== "piani" && <div className="mb-6 grid grid-cols-1 gap-2 rounded-[14px] sm:grid-cols-3 border border-tile bg-deck/60 p-3">
         <select aria-label="Filtra per obiettivo" className={selectClass} value={goal} onChange={(event) => setGoal(event.target.value as "tutti" | Goal)}><option value="tutti">Tutti gli obiettivi</option>{GOALS.map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}</select>
         <select aria-label="Filtra per distanza" className={selectClass} value={distance} onChange={(event) => setDistance(event.target.value)}><option value="tutte">Tutte le distanze</option><option value="corti">&lt; 2.000 m</option><option value="medi">2–3.000 m</option><option value="lunghi">&gt; 3.000 m</option></select>
         <select aria-label="Filtra per data" className={selectClass} value={period} onChange={(event) => setPeriod(event.target.value)}><option value="tutti">Ogni data</option><option value="7">Ultimi 7 giorni</option><option value="30">Ultimi 30 giorni</option></select>

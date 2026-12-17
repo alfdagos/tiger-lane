@@ -27,10 +27,10 @@ const isoDaysAhead = (days: number) => {
 };
 
 function makeLaps(distance: number, stroke: Stroke, pace: number): Lap[] {
-  const count = Math.max(4, Math.min(16, Math.round(distance / 200)));
+  const count = Math.round(distance / 25);
   return Array.from({ length: count }, (_, index) => {
-    const timeSec = pace * 2 + (index % 3) * 2 - 2;
-    const strokeCount = 34 + (index % 4);
+    const timeSec = pace * 0.25 + (index % 3) - 1;
+    const strokeCount = 16 + (index % 4);
     return { index: index + 1, timeSec, stroke, strokeCount, swolf: Math.round(timeSec + strokeCount) };
   });
 }
@@ -63,11 +63,11 @@ function makeSession(seed: SessionSeed, index: number): CompletedSession {
     durationSec: seed.durationMin * 60,
     distance: seed.distance,
     rpe: seed.rpe,
-    laps: makeLaps(seed.distance, seed.stroke, seed.durationMin * 60 / (seed.distance / 100) / 2),
+    laps: makeLaps(seed.distance, seed.stroke, seed.durationMin * 60 / (seed.distance / 100)),
     source: seed.source ?? "generated",
     zoneMeters,
     strokeMeters: { [seed.stroke]: Math.round(seed.distance * 0.78), DO: Math.round(seed.distance * 0.12), RA: Math.round(seed.distance * 0.1) },
-    notes: index === 0 ? "Buone sensazioni, ultima serie in crescita." : undefined,
+    ...(index === 0 ? { notes: "Buone sensazioni, ultima serie in crescita." } : {}),
   };
 }
 

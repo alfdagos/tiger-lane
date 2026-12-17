@@ -22,7 +22,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen bg-background bg-tiles">
       <a href="#contenuto" className="fixed left-4 top-3 z-[100] -translate-y-20 rounded-lg bg-pool px-4 py-2 font-semibold text-abyss focus:translate-y-0">Vai al contenuto</a>
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-60 flex-col border-r border-tile bg-abyss/95 px-5 py-7 lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-60 flex-col border-r border-tile bg-background/95 px-5 py-7 lg:flex">
         <LaneLogo />
         <div className="my-8 h-px bg-tile" />
         <nav className="flex flex-col gap-2" aria-label="Navigazione principale">
@@ -61,7 +61,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           {children}
         </main>
       </div>
-      <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-tile bg-abyss/95 px-1 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 lg:hidden" aria-label="Navigazione principale mobile">
+      <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-tile bg-background/95 px-1 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 lg:hidden" aria-label="Navigazione principale mobile">
         {NAV.map(({ to, label, icon: Icon }) => (
           <Link
             key={to}

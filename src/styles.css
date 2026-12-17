@@ -120,6 +120,13 @@
 
 .light {
   color-scheme: light;
+  --deck: #FFFFFF;
+  --tile: #D5E4ED;
+  --pool: #006B9D;
+  --pool-light: #25556D;
+  --kelp: #08795F;
+  --lane-yellow: #856200;
+  --lane-red: #C52A3C;
   --background: var(--chlorine);
   --foreground: var(--abyss);
   --card: oklch(1 0 0);
@@ -145,6 +152,24 @@
   --tile-line: oklch(0.75 0.03 233 / 35%);
 }
 
+/* Primary buttons stay legible on the deeper daytime pool colour. */
+.light .bg-pool { color: #FFFFFF; }
+.pool-mode {
+  color-scheme: dark;
+  --deck: #0E151B;
+  --tile: #16212A;
+  --pool: #4FC3F7;
+  --pool-light: #B3E5FC;
+  --kelp: #2ED3A2;
+  --lane-yellow: #FFD23F;
+  --lane-red: #FF4D5E;
+  --background: #05080B;
+  --foreground: #F4FAFD;
+  --muted-foreground: #A2B1BC;
+  --primary: #4FC3F7;
+}
+.light .pool-mode .bg-pool { color: #05080B; }
+
 @layer base {
   * {
     border-color: var(--color-border);
@@ -153,8 +178,8 @@
     -webkit-tap-highlight-color: transparent;
   }
   body {
-    background-color: var(--color-background);
-    color: var(--color-foreground);
+    background-color: var(--background);
+    color: var(--foreground);
     font-family: var(--font-sans);
   }
   :focus-visible {
@@ -226,6 +251,7 @@
   *,
   *::before,
   *::after {
+    animation-delay: 0ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
