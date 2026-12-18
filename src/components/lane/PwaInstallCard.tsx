@@ -1,5 +1,25 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { Check, Download, Share } from "lucide-react";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+
+type InstallPlatform = "android" | "ios";
+
+function getInstallPlatform(): InstallPlatform | null {
+  if (/android/i.test(navigator.userAgent)) return "android";
+  if (
+    /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)
+  ) {
+    return "ios";
+  }
+  return null;
+}
 
 interface InstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -23,6 +43,8 @@ export function PwaInstallProvider({ children }: { children: ReactNode }) {
   const [installPrompt, setInstallPrompt] = useState<InstallPromptEvent | null>(null);
   const [isInstalled, setIsInstalled] = useState(false);
   const [installError, setInstallError] = useState<string | null>(null);
+  const [installPlatform, setInstallPlatform] = useState<InstallPlatform | null>(null);
+  const [inviteOpen, setInviteOpen] = useState(false);
 
   useEffect(() => {
     const handleBeforeInstallPrompt = (event: Event) => {
@@ -35,14 +57,20 @@ export function PwaInstallProvider({ children }: { children: ReactNode }) {
       setIsInstalled(true);
     };
 
-    setIsInstalled(
+    const installed =
       window.matchMedia("(display-mode: standalone)").matches ||
-        ("standalone" in navigator && navigator.standalone === true),
-    );
+      ("standalone" in navigator && navigator.standalone === true);
+    const platform = getInstallPlatform();
+    setIsInstalled(installed);
+    setInstallPlatform(platform);
+    const inviteTimeout = !installed && platform && window.isSecureContext
+      ? window.setTimeout(() => setInviteOpen(true), 3000)
+      : undefined;
     window.addEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
     window.addEventListener("appinstalled", handleAppInstalled);
 
     return () => {
+      if (inviteTimeout !== undefined) window.clearTimeout(inviteTimeout);
       window.removeEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
       window.removeEventListener("appinstalled", handleAppInstalled);
     };
@@ -57,6 +85,7 @@ export function PwaInstallProvider({ children }: { children: ReactNode }) {
       await installPrompt.prompt();
       const { outcome } = await installPrompt.userChoice;
       if (outcome === "accepted") setIsInstalled(true);
+      setInviteOpen(false);
     } catch (error) {
       console.error("Unable to open the PWA installation prompt.", error);
       setInstallError("Non è stato possibile aprire l’installazione. Usa le istruzioni qui sotto.");
@@ -68,6 +97,54 @@ export function PwaInstallProvider({ children }: { children: ReactNode }) {
       value={{ canInstall: installPrompt !== null, install, installError, isInstalled }}
     >
       {children}
+      <Dialog
+        open={inviteOpen && !isInstalled}
+        onOpenChange={setInviteOpen}
+      >
+        <DialogContent className="border-tile bg-deck text-foreground sm:rounded-[18px]">
+          <DialogHeader className="pr-6">
+            <DialogTitle className="font-display text-3xl">Installa TIGER LANE</DialogTitle>
+            <DialogDescription className="text-sm leading-relaxed">
+              Aggiungila alla schermata Home per averla sempre pronta a bordo vasca.
+            </DialogDescription>
+          </DialogHeader>
+          {installPlatform === "ios" ? (
+            <p className="flex items-start gap-3 rounded-[14px] border border-tile bg-background/50 p-4 text-sm leading-relaxed text-muted-foreground">
+              <Share className="mt-0.5 h-5 w-5 shrink-0 text-pool" />
+              <span>
+                In Safari tocca <strong className="text-foreground">Condividi</strong>, poi
+                <strong className="text-foreground"> Aggiungi alla schermata Home</strong>.
+              </span>
+            </p>
+          ) : (
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              {installPrompt
+                ? "Installa TIGER LANE con il pulsante qui sotto."
+                : "Apri il menu ⋮ del browser e scegli “Installa app” o “Aggiungi a schermata Home”."}
+            </p>
+          )}
+          {installError && <p role="alert" className="text-sm text-lane-red">{installError}</p>}
+          <div className="flex flex-col gap-2 sm:flex-row sm:justify-end">
+            {installPlatform === "android" && installPrompt && (
+              <button
+                type="button"
+                onClick={install}
+                className="flex min-h-12 items-center justify-center gap-2 rounded-[14px] bg-pool px-5 font-semibold text-abyss"
+              >
+                <Download className="h-4 w-4" />
+                Installa app
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => setInviteOpen(false)}
+              className="min-h-12 rounded-[14px] border border-tile px-5 text-sm font-semibold text-muted-foreground hover:text-foreground"
+            >
+              Non ora
+            </button>
+          </div>
+        </DialogContent>
+      </Dialog>
     </PwaInstallContext.Provider>
   );
 }

@@ -1,8 +1,14 @@
 import { useState } from "react";
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { PwaInstallCard, PwaInstallProvider } from "@/components/lane/PwaInstallCard";
+
+afterEach(() => {
+  vi.useRealTimers();
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+});
 
 function SettingsPage() {
   const [showInstallCard, setShowInstallCard] = useState(false);
@@ -25,7 +31,7 @@ describe("PWA installation", () => {
     });
 
     render(<SettingsPage />);
-    window.dispatchEvent(installEvent);
+    act(() => window.dispatchEvent(installEvent));
     expect(installEvent.defaultPrevented).toBe(true);
 
     fireEvent.click(screen.getByRole("button", { name: "Apri impostazioni" }));
@@ -45,5 +51,58 @@ describe("PWA installation", () => {
     expect(screen.getByText(/iPhone e iPad:/)).toBeInTheDocument();
     expect(screen.getByText(/Android:/)).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Installa app" })).not.toBeInTheDocument();
+  });
+
+  it("automatically invites iOS users to install after the page is ready", async () => {
+    vi.useFakeTimers();
+    vi.spyOn(navigator, "userAgent", "get").mockReturnValue("iPhone");
+    vi.stubGlobal("isSecureContext", true);
+    render(
+      <PwaInstallProvider>
+        <PwaInstallCard />
+      </PwaInstallProvider>,
+    );
+
+    await act(async () => {
+      vi.advanceTimersByTime(3000);
+    });
+
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(screen.getByText(/In Safari tocca/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Non ora" }));
+
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+
+  it("automatically offers the native Android install prompt when available", async () => {
+    vi.useFakeTimers();
+    vi.spyOn(navigator, "userAgent", "get").mockReturnValue("Android");
+    vi.stubGlobal("isSecureContext", true);
+    const prompt = vi.fn().mockResolvedValue(undefined);
+    const installEvent = new Event("beforeinstallprompt", { cancelable: true });
+    Object.assign(installEvent, {
+      prompt,
+      userChoice: Promise.resolve({ outcome: "accepted" }),
+    });
+
+    render(
+      <PwaInstallProvider>
+        <PwaInstallCard />
+      </PwaInstallProvider>,
+    );
+    act(() => window.dispatchEvent(installEvent));
+
+    await act(async () => {
+      vi.advanceTimersByTime(3000);
+    });
+
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: "Installa app" }));
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+
+    expect(prompt).toHaveBeenCalledOnce();
+    expect(screen.getByText("L’app è installata su questo dispositivo.")).toBeInTheDocument();
   });
 });
