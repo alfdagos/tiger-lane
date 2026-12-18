@@ -17,7 +17,7 @@ export function SetCard({ set, pool, units = "m", onEdit, onDrill, live = false 
   const total = set.reps * set.distance;
   const laps = Math.round(set.distance / pool);
   return (
-    <article className="group rounded-[14px] border border-tile bg-deck p-4 transition-colors hover:border-pool/35 sm:p-5">
+    <article className="workout-set-card group rounded-[14px] border border-tile bg-deck p-4 transition-colors hover:border-pool/35 sm:p-5">
       <div className="flex items-start gap-3">
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
@@ -47,9 +47,12 @@ export function SetCard({ set, pool, units = "m", onEdit, onDrill, live = false 
             </div>
           )}
           {drill && (
-            <button type="button" onClick={() => onDrill?.(drill.id)} className="flex items-center gap-2 text-left text-sm font-semibold text-pool hover:text-pool-light">
-              <Info className="h-4 w-4 shrink-0" />{drill.name}<span className="text-xs font-normal text-muted-foreground">· apri glossario</span>
-            </button>
+            <>
+              <button type="button" onClick={() => onDrill?.(drill.id)} className="flex items-center gap-2 text-left text-sm font-semibold text-pool hover:text-pool-light">
+                <Info className="h-4 w-4 shrink-0" />{drill.name}<span className="text-xs font-normal text-muted-foreground">· apri glossario</span>
+              </button>
+              <p className="workout-print-drill">{drill.name}</p>
+            </>
           )}
           {set.notes && <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{set.notes}</p>}
         </div>

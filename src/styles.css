@@ -257,3 +257,203 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+.workout-print-brand,
+.workout-print-drill {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #172a35 !important;
+    color-scheme: light;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  .workout-print-scope,
+  .workout-print-scope * {
+    visibility: visible !important;
+  }
+
+  .workout-print-scope {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #172a35 !important;
+    font-size: 10pt;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .workout-print-scope * {
+    color: #172a35 !important;
+    border-color: #d3dfe5 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .workout-print-scope .text-muted-foreground {
+    color: #52636d !important;
+  }
+
+  .workout-print-scope .text-pool {
+    color: #006b8e !important;
+  }
+
+  .workout-print-scope .text-pool-light {
+    color: #1b6179 !important;
+  }
+
+  .workout-print-scope .text-kelp {
+    color: #087354 !important;
+  }
+
+  .workout-print-scope .text-lane-yellow {
+    color: #795a00 !important;
+  }
+
+  .workout-print-scope .text-lane-red {
+    color: #b32636 !important;
+  }
+
+  .workout-print-scope [class*="bg-deck"],
+  .workout-print-scope [class*="bg-tile"],
+  .workout-print-scope [class*="bg-background"] {
+    background-color: #ffffff !important;
+  }
+
+  .workout-print-brand {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #006b8e !important;
+  }
+
+  .workout-print-brand a {
+    color: #172a35 !important;
+    text-decoration: none !important;
+  }
+
+  .workout-print-brand a > span:first-child {
+    background-color: #102a38 !important;
+    border-color: #006b8e !important;
+  }
+
+  .workout-print-brand a > span:first-child svg {
+    color: #70d2ef !important;
+  }
+
+  .workout-print-caption {
+    color: #52636d !important;
+    font-size: 9pt;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .workout-back-link,
+  .workout-actions,
+  .workout-print-scope button,
+  .workout-overview .caustics {
+    display: none !important;
+  }
+
+  .workout-overview {
+    position: static !important;
+    overflow: visible !important;
+    margin: 0 0 18px !important;
+    padding: 14px !important;
+    border: 1.5px solid #1680a0 !important;
+    border-radius: 8px !important;
+    background: #ffffff !important;
+  }
+
+  .workout-overview > .relative {
+    position: static !important;
+  }
+
+  .workout-overview h1 {
+    margin-top: 10px !important;
+    font-size: 28pt !important;
+    line-height: 1 !important;
+  }
+
+  .workout-print-scope .bg-kelp {
+    background-color: #08795f !important;
+  }
+
+  .workout-print-scope .bg-pool-light {
+    background-color: #1b6179 !important;
+  }
+
+  .workout-print-scope .bg-pool {
+    background-color: #006b9d !important;
+  }
+
+  .workout-print-scope .bg-lane-yellow {
+    background-color: #856200 !important;
+  }
+
+  .workout-print-scope .bg-lane-red {
+    background-color: #c52a3c !important;
+  }
+
+  .workout-block {
+    margin-top: 14px !important;
+  }
+
+  .workout-block > div:first-child {
+    break-after: avoid-page;
+  }
+
+  .workout-block h2,
+  .workout-legend h2 {
+    color: #006b8e !important;
+    font-size: 17pt !important;
+  }
+
+  .workout-set-card {
+    break-inside: avoid;
+    margin-bottom: 8px;
+    padding: 10px !important;
+    border: 1px solid #d3dfe5 !important;
+    border-radius: 7px !important;
+    background: #ffffff !important;
+  }
+
+  .workout-print-drill {
+    display: block !important;
+    margin-top: 4px;
+    color: #1b6179 !important;
+    font-size: 9pt;
+    font-weight: 600;
+  }
+
+  .workout-legend {
+    margin-top: 16px !important;
+    padding: 12px !important;
+    border: 1px solid #d3dfe5 !important;
+    border-radius: 7px !important;
+    background: #ffffff !important;
+    break-inside: avoid;
+  }
+}

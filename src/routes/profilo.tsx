@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Activity, Apple, Check, Download, Moon, Settings2, Sun, Watch } from "lucide-react";
 import { toast } from "sonner";
 import { useLane } from "@/components/lane/LaneProvider";
+import { PwaInstallCard } from "@/components/lane/PwaInstallCard";
 import { Chip, LaneLine, PageHeader, SectionTitle } from "@/components/lane/signature";
 import { fmtTime, parseTime } from "@/lib/lane/format";
 import { ATHLETE_TYPES, GOALS, LEVELS } from "@/lib/lane/labels";
@@ -55,6 +56,7 @@ function ProfilePage() {
 
         <div className="space-y-6">
           <section className="rounded-[16px] border border-tile bg-deck/80 p-5 sm:p-6 animate-wave" style={{ animationDelay: "70ms" }}><SectionTitle>Esperienza</SectionTitle><div><p className="text-sm font-semibold">Tema</p><div className="mt-3 grid grid-cols-2 gap-2"><Chip selected={state.settings.theme === "dark"} onClick={() => updateSettings({ ...state.settings, theme: "dark" })}><Moon className="h-4 w-4" />Notte</Chip><Chip selected={state.settings.theme === "light"} onClick={() => updateSettings({ ...state.settings, theme: "light" })}><Sun className="h-4 w-4" />Giorno</Chip></div></div><LaneLine className="my-6" /><div><p className="text-sm font-semibold">Unità di misura</p><div className="mt-3 grid grid-cols-2 gap-2"><Chip selected={state.settings.units === "m"} onClick={() => updateSettings({ ...state.settings, units: "m" })} className="font-mono">Metri</Chip><Chip selected={state.settings.units === "yd"} onClick={() => updateSettings({ ...state.settings, units: "yd" })} className="font-mono">Yarde</Chip></div></div></section>
+          <PwaInstallCard />
           <section className="rounded-[16px] border border-tile bg-deck/80 p-5 sm:p-6"><div className="flex items-center gap-3"><Settings2 className="h-5 w-5 text-pool" /><h2 className="font-display text-2xl font-semibold">Dati locali</h2></div><p className="mt-3 text-sm leading-relaxed text-muted-foreground">Profilo, schede e sessioni restano su questo dispositivo. Nessun account richiesto.</p></section>
         </div>
       </div>
