@@ -9,9 +9,9 @@ import { trainingStreak, weekMeters } from "@/lib/lane/stats";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "LANE – Il tuo Swim Coach" },
+      { title: "TIGER LANE – Il tuo Swim Coach" },
       { name: "description", content: "Il tuo allenamento di nuoto su misura, i metri della settimana e i progressi sempre a bordo vasca." },
-      { property: "og:title", content: "LANE – Il tuo Swim Coach" },
+      { property: "og:title", content: "TIGER LANE – Il tuo Swim Coach" },
       { property: "og:description", content: "Entra in acqua con un allenamento costruito per te." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -26,13 +26,12 @@ function HomePage() {
   const lastSession = state.sessions[0];
   const meters = weekMeters(state.sessions);
   const streak = trainingStreak(state.sessions);
-  const firstName = state.profile?.name ?? "Nuotatore";
 
   return (
     <div>
       <PageHeader
         eyebrow={new Date().toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long" })}
-        title={`Ciao, ${firstName}`}
+        title="CIAO"
         description="La tua corsia è pronta. Guarda il programma e entra in acqua."
         action={<Link to="/genera" className="hidden min-h-12 items-center gap-2 rounded-[14px] bg-pool px-5 text-sm font-bold text-abyss shadow-glow transition-colors hover:bg-pool-light sm:inline-flex"><Plus className="h-5 w-5" />Genera allenamento</Link>}
       />

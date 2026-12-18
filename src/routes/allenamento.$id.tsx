@@ -14,9 +14,9 @@ import type { Stroke, WorkoutSet, Zone } from "@/lib/lane/types";
 
 export const Route = createFileRoute("/allenamento/$id")({
   head: () => ({ meta: [
-    { title: "Scheda allenamento – LANE" },
+    { title: "Scheda allenamento – TIGER LANE" },
     { name: "description", content: "Blocchi, serie, ripartenze, drill e intensità del tuo allenamento di nuoto personalizzato." },
-    { property: "og:title", content: "La tua scheda in corsia – LANE" },
+    { property: "og:title", content: "La tua scheda in corsia – TIGER LANE" },
     { property: "og:description", content: "Controlla ogni ripetuta e porta l'allenamento in Modalità Vasca." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
@@ -40,7 +40,7 @@ function WorkoutDetailPage() {
 
   const share = async () => {
     const notation = workout.blocks.map((block) => `${block.title}\n${block.sets.map((set) => `${set.reps}×${set.distance} ${set.stroke} @ ${fmtTime(set.sendOff)} Z${set.zone}`).join("\n")}`).join("\n\n");
-    const text = `${workout.title}\n${workout.totalDistance} m · ${fmtDuration(workout.estDurationSec)}\n\n${notation}\n\nCreato con LANE – Swim Coach`;
+    const text = `${workout.title}\n${workout.totalDistance} m · ${fmtDuration(workout.estDurationSec)}\n\n${notation}\n\nCreato con TIGER LANE – Swim Coach`;
     try {
       if (navigator.share) await navigator.share({ title: workout.title, text });
       else { await navigator.clipboard.writeText(text); toast.success("Scheda copiata negli appunti"); }

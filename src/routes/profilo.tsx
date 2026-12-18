@@ -11,9 +11,9 @@ import type { AthleteProfile } from "@/lib/lane/types";
 
 export const Route = createFileRoute("/profilo")({
   head: () => ({ meta: [
-    { title: "Profilo e impostazioni – LANE" },
+    { title: "Profilo e impostazioni – TIGER LANE" },
     { name: "description", content: "Gestisci dati atleta, ritmo CSS, unità, tema e future integrazioni del tuo swim coach." },
-    { property: "og:title", content: "Il tuo profilo atleta – LANE" },
+    { property: "og:title", content: "Il tuo profilo atleta – TIGER LANE" },
     { property: "og:description", content: "Il coach si adatta a te, dentro e fuori dall'acqua." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },

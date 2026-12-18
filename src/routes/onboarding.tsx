@@ -11,9 +11,9 @@ import type { AthleteProfile, Equipment, Stroke } from "@/lib/lane/types";
 
 export const Route = createFileRoute("/onboarding")({
   head: () => ({ meta: [
-    { title: "Prepara il tuo profilo – LANE" },
+    { title: "Prepara il tuo profilo – TIGER LANE" },
     { name: "description", content: "Configura livello, obiettivi, stili, attrezzi e ritmo CSS nel tuo swim coach personale." },
-    { property: "og:title", content: "Benvenuto in LANE" },
+    { property: "og:title", content: "Benvenuto in TIGER LANE" },
     { property: "og:description", content: "Quattro passaggi per rendere ogni allenamento davvero tuo." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
@@ -78,7 +78,7 @@ function OnboardingPage() {
             <p className="font-mono text-xs uppercase tracking-widest text-pool">Ritmo soglia · facoltativo</p><h1 className="mt-2 font-display text-5xl font-bold sm:text-6xl">Trova il tuo CSS</h1><p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">Dopo un buon riscaldamento, nuota 400 m al massimo ritmo sostenibile, recupera e poi nuota 200 m. Inserisci i due tempi.</p>
             <div className="mt-8 grid grid-cols-2 gap-3"><div><label htmlFor="time400" className="mb-2 block text-sm font-semibold">Tempo 400 m</label><input id="time400" inputMode="numeric" placeholder="es. 7:28" value={time400} onChange={(event) => setTime400(event.target.value)} className="min-h-16 w-full rounded-[14px] border border-tile bg-deck px-4 font-mono text-2xl" /></div><div><label htmlFor="time200" className="mb-2 block text-sm font-semibold">Tempo 200 m</label><input id="time200" inputMode="numeric" placeholder="es. 4:04" value={time200} onChange={(event) => setTime200(event.target.value)} className="min-h-16 w-full rounded-[14px] border border-tile bg-deck px-4 font-mono text-2xl" /></div></div>
             <div className="mt-6 flex items-center gap-5 rounded-[16px] border border-pool/40 bg-pool/5 p-5"><span className="flex h-14 w-14 items-center justify-center rounded-full bg-pool text-abyss"><Timer className="h-7 w-7" /></span><div><p className="text-xs uppercase tracking-wide text-muted-foreground">Ritmo CSS calcolato</p><p className="mt-1 font-mono text-3xl font-bold text-pool">{css ? `${fmtTime(css)}/100m` : "—"}</p></div></div>
-            <p className="mt-4 text-xs leading-relaxed text-muted-foreground">Puoi saltare questo passaggio: LANE userà il valore attuale e potrai ripetere il test dal profilo.</p>
+            <p className="mt-4 text-xs leading-relaxed text-muted-foreground">Puoi saltare questo passaggio: TIGER LANE userà il valore attuale e potrai ripetere il test dal profilo.</p>
           </>}
         </div>
         <div className="mt-10 flex gap-3 pb-8">

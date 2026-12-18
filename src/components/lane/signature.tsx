@@ -8,14 +8,14 @@ import type { Settings, Workout, Zone } from "@/lib/lane/types";
 
 export function LaneLogo({ compact = false }: { compact?: boolean }) {
   return (
-    <Link to="/" className="group inline-flex items-center gap-3" aria-label="LANE, vai alla Home">
+    <Link to="/" className="group inline-flex items-center gap-3" aria-label="TIGER LANE, vai alla Home">
       <span className="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-[12px] border border-pool/50 bg-abyss text-pool shadow-glow">
         <Waves className="h-5 w-5" strokeWidth={2.4} />
         <span className="absolute inset-x-1 bottom-1 h-0.5 bg-lane-red" />
       </span>
       {!compact && (
         <span className="leading-none">
-          <span className="block font-display text-[28px] font-bold tracking-[0.12em] text-foreground">LANE</span>
+          <span className="block font-display text-[24px] font-bold tracking-[0.06em] text-foreground">TIGER LANE</span>
           <span className="block text-[9px] font-semibold uppercase tracking-[0.28em] text-pool">Swim Coach</span>
         </span>
       )}

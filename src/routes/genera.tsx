@@ -11,9 +11,9 @@ import type { Equipment, Goal, Limitation, Stroke, TechFocus, WorkoutParams } fr
 
 export const Route = createFileRoute("/genera")({
   head: () => ({ meta: [
-    { title: "Genera allenamento – LANE" },
+    { title: "Genera allenamento – TIGER LANE" },
     { name: "description", content: "Costruisci una sessione di nuoto su misura per durata, distanza, obiettivo, stili e attrezzi." },
-    { property: "og:title", content: "Genera il tuo allenamento – LANE" },
+    { property: "og:title", content: "Genera il tuo allenamento – TIGER LANE" },
     { property: "og:description", content: "La tua corsia, il tuo ritmo, il tuo allenamento." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
@@ -70,7 +70,7 @@ function GeneratePage() {
 
   return (
     <div className="mx-auto max-w-5xl">
-      <PageHeader eyebrow="Coach locale · regole su misura" title="Costruisci la tua sessione" description="Scegli cosa hai a disposizione e come vuoi uscire dall’acqua. Al resto pensa LANE." />
+      <PageHeader eyebrow="Coach locale · regole su misura" title="Costruisci la tua sessione" description="Scegli cosa hai a disposizione e come vuoi uscire dall’acqua. Al resto pensa TIGER LANE." />
       <div className="space-y-6">
         <section className="rounded-[16px] border border-tile bg-deck/80 p-5 sm:p-6 animate-wave">
           <div className="mb-5 flex items-center justify-between"><h2 className="font-display text-2xl font-semibold">01 · Tempo e distanza</h2><span className="font-mono text-xs text-pool">IL TUO VOLUME</span></div>

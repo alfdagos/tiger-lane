@@ -100,7 +100,7 @@ export function LaneProvider({ children }: { children: ReactNode }) {
     resetDemo: () => setState(createSampleState()),
   }), [state, hydrated]);
 
-  return <LaneContext.Provider value={value}>{hydrated ? children : <div className="flex min-h-screen flex-col items-center justify-center gap-5 bg-abyss text-pool"><p className="font-display text-5xl font-bold tracking-widest">LANE</p><div className="h-1 w-44 rounded-full bg-pool" /><p role="status" className="text-sm text-pool-light">Preparo la tua corsia…</p></div>}</LaneContext.Provider>;
+  return <LaneContext.Provider value={value}>{hydrated ? children : <div className="flex min-h-screen flex-col items-center justify-center gap-5 bg-abyss text-pool"><p className="font-display text-5xl font-bold tracking-widest">TIGER LANE</p><div className="h-1 w-44 rounded-full bg-pool" /><p role="status" className="text-sm text-pool-light">Preparo la tua corsia…</p></div>}</LaneContext.Provider>;
 }
 
 export function useLane(): LaneContextValue {

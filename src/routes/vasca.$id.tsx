@@ -9,9 +9,9 @@ import type { CompletedSession, Lap, Stroke, WorkoutSet, Zone } from "@/lib/lane
 
 export const Route = createFileRoute("/vasca/$id")({
   head: () => ({ meta: [
-    { title: "Modalità Vasca – LANE" },
+    { title: "Modalità Vasca – TIGER LANE" },
     { name: "description", content: "Allenamento live a caratteri grandi, ripartenze, PaceClock e conteggio delle vasche." },
-    { property: "og:title", content: "Modalità Vasca – LANE" },
+    { property: "og:title", content: "Modalità Vasca – TIGER LANE" },
     { property: "og:description", content: "Un solo gesto per la prossima ripetuta." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },

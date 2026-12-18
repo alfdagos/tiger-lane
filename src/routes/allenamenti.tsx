@@ -15,9 +15,9 @@ export const Route = createFileRoute("/allenamenti")({
     ...(typeof search["period"] === "string" ? { period: search["period"] } : {}),
   }),
   head: () => ({ meta: [
-    { title: "Allenamenti e piani – LANE" },
+    { title: "Allenamenti e piani – TIGER LANE" },
     { name: "description", content: "Storico delle sessioni, allenamenti preferiti e calendario dei piani di nuoto multi-settimana." },
-    { property: "og:title", content: "Il tuo diario di nuoto – LANE" },
+    { property: "og:title", content: "Il tuo diario di nuoto – TIGER LANE" },
     { property: "og:description", content: "Ogni sessione, ogni preferito e ogni settimana del tuo programma." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },

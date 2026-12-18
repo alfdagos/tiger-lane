@@ -84,10 +84,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "LANE – Swim Coach" },
+      { title: "TIGER LANE – Swim Coach" },
       { name: "description", content: "Allenamenti di nuoto su misura, ritmo CSS e progressi a portata di bordo vasca." },
-      { name: "author", content: "LANE Swim Coach" },
-      { property: "og:title", content: "LANE – Swim Coach" },
+      { name: "author", content: "TIGER LANE Swim Coach" },
+      { property: "og:title", content: "TIGER LANE – Swim Coach" },
       { property: "og:description", content: "La tua corsia. Il tuo ritmo. Il tuo coach." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

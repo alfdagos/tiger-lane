@@ -10,9 +10,9 @@ import type { Zone } from "@/lib/lane/types";
 
 export const Route = createFileRoute("/design-system")({
   head: () => ({ meta: [
-    { title: "Design System – LANE Swim Coach" },
-    { name: "description", content: "Colori, tipografia, zone e componenti del linguaggio visivo da bordo vasca di LANE." },
-    { property: "og:title", content: "LANE Pool Design System" },
+    { title: "Design System – TIGER LANE Swim Coach" },
+    { name: "description", content: "Colori, tipografia, zone e componenti del linguaggio visivo da bordo vasca di TIGER LANE." },
+    { property: "og:title", content: "TIGER LANE Pool Design System" },
     { property: "og:description", content: "Un linguaggio visivo fatto di acqua, corsie, piastrelle e PaceClock." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
@@ -37,7 +37,7 @@ function DesignSystemPage() {
   const workout = useMemo(() => generateWorkout({ ...createDefaultParams(), seed: 7, maxDistance: 2200, durationMin: 55 }), []);
   const sampleSet = workout.blocks.find((block) => block.kind === "main")?.sets[0] ?? workout.blocks[0]?.sets[0];
   return <div>
-    <PageHeader eyebrow="Poolside visual language · v1" title="LANE Design System" description="Ogni superficie richiama la piscina: funzionale al cronometro, leggibile dal bordo vasca, mai una dashboard generica." />
+    <PageHeader eyebrow="Poolside visual language · v1" title="TIGER LANE Design System" description="Ogni superficie richiama la piscina: funzionale al cronometro, leggibile dal bordo vasca, mai una dashboard generica." />
     <section className="rounded-[16px] border border-tile bg-deck p-5 sm:p-7"><div className="flex items-center justify-between"><LaneLogo /><span className="font-mono text-[10px] uppercase tracking-widest text-pool">Dark / bordo vasca</span></div><LaneLine className="mt-7" /><div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-5">{colors.map((color) => <div key={color.name}><div className={`h-20 rounded-[14px] border border-tile ${color.className}`} /><p className="mt-2 text-xs font-semibold">{color.name}</p><p className="font-mono text-[10px] text-muted-foreground">{color.token}</p></div>)}</div></section>
 
     <div className="mt-6 grid gap-6 lg:grid-cols-2">

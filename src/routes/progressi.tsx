@@ -11,9 +11,9 @@ import type { RecordDistance } from "@/lib/lane/types";
 export const Route = createFileRoute("/progressi")({
   validateSearch: (search: Record<string, unknown>): { period?: string } => typeof search["period"] === "string" ? { period: search["period"] } : {},
   head: () => ({ meta: [
-    { title: "Progressi nel nuoto – LANE" },
+    { title: "Progressi nel nuoto – TIGER LANE" },
     { name: "description", content: "Metri, zone di intensità, stili, andamento CSS e record personali in un'unica visione." },
-    { property: "og:title", content: "I tuoi progressi – LANE" },
+    { property: "og:title", content: "I tuoi progressi – TIGER LANE" },
     { property: "og:description", content: "Misura la costanza, il ritmo e ogni nuovo record personale." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
