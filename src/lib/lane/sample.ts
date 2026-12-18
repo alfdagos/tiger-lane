@@ -73,7 +73,7 @@ function makeSession(seed: SessionSeed, index: number): CompletedSession {
 
 export function createSampleProfile(): AthleteProfile {
   return {
-    name: "Giulia",
+    name: "",
     level: "intermedio",
     type: "master",
     goal: "soglia",

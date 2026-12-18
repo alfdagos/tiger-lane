@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { CalendarDays, ChartNoAxesColumnIncreasing, CircleUserRound, Home, Plus, SwatchBook } from "lucide-react";
+import { CalendarDays, ChartNoAxesColumnIncreasing, CircleUserRound, Home, Plus } from "lucide-react";
 import { Link, useLocation } from "@tanstack/react-router";
 import { cn } from "@/lib/utils";
 import { useLane } from "./LaneProvider";
@@ -40,9 +40,6 @@ export function AppShell({ children }: { children: ReactNode }) {
           ))}
         </nav>
         <div className="mt-auto">
-          <Link to="/design-system" className="mb-5 flex items-center gap-2 px-2 text-xs text-muted-foreground hover:text-pool">
-            <SwatchBook className="h-4 w-4" /> Design system
-          </Link>
           <div className="rounded-[14px] border border-tile bg-deck p-4">
             <p className="text-xs text-muted-foreground">Atleta</p>
             <p className="mt-1 font-display text-xl font-semibold">{state.profile?.name ?? "Ospite"}</p>
