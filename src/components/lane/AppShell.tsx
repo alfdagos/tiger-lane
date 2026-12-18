@@ -41,8 +41,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         </nav>
         <div className="mt-auto">
           <div className="rounded-[14px] border border-tile bg-deck p-4">
-            <p className="text-xs text-muted-foreground">Atleta</p>
-            <p className="mt-1 font-display text-xl font-semibold">{state.profile?.name ?? "Ospite"}</p>
+            <p className="text-xs text-muted-foreground">Parametri allenamento</p>
             <p className="mt-1 font-mono text-xs text-pool">CSS {state.profile ? `${Math.floor(state.profile.cssPer100 / 60)}:${String(state.profile.cssPer100 % 60).padStart(2, "0")}` : "—"}/100m</p>
           </div>
         </div>

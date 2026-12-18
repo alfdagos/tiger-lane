@@ -34,7 +34,7 @@ function ProfilePage() {
 
   const save = () => {
     const parsed = parseTime(css);
-    if (parsed === null || parsed <= 0 || !profile.name.trim()) { toast.error("Controlla nome e ritmo CSS"); return; }
+    if (parsed === null || parsed <= 0) { toast.error("Controlla il ritmo CSS"); return; }
     const changed = parsed !== profile.cssPer100;
     updateProfile({ ...profile, cssPer100: Math.round(parsed), cssHistory: changed ? [...profile.cssHistory, { date: new Date().toISOString().slice(0, 10), value: Math.round(parsed) }] : profile.cssHistory });
     toast.success("Profilo aggiornato");
@@ -45,7 +45,6 @@ function ProfilePage() {
       <PageHeader eyebrow="Il coach parte da te" title="Profilo e impostazioni" description="Mantieni aggiornati ritmo e preferenze: ogni nuova scheda partirà da qui." />
       <div className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
         <section className="rounded-[16px] border border-tile bg-deck/80 p-5 sm:p-6 animate-wave"><SectionTitle>Dati atleta</SectionTitle><div className="space-y-4">
-          <label className="block text-xs font-semibold uppercase tracking-wide text-muted-foreground">Nome<input value={profile.name} onChange={(event) => setProfile({ ...profile, name: event.target.value })} className={`${inputClass} mt-2 normal-case tracking-normal`} /></label>
           <div className="grid grid-cols-2 gap-3"><label className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Livello<select value={profile.level} onChange={(event) => setProfile({ ...profile, level: event.target.value as AthleteProfile["level"] })} className={`${inputClass} mt-2`}>{LEVELS.map((level) => <option key={level.value} value={level.value}>{level.label}</option>)}</select></label><label className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Tipo<select value={profile.type} onChange={(event) => setProfile({ ...profile, type: event.target.value as AthleteProfile["type"] })} className={`${inputClass} mt-2`}>{ATHLETE_TYPES.map((type) => <option key={type.value} value={type.value}>{type.label}</option>)}</select></label></div>
           <label className="block text-xs font-semibold uppercase tracking-wide text-muted-foreground">Obiettivo principale<select value={profile.goal} onChange={(event) => setProfile({ ...profile, goal: event.target.value as AthleteProfile["goal"] })} className={`${inputClass} mt-2`}>{GOALS.map((goal) => <option key={goal.value} value={goal.value}>{goal.label}</option>)}</select></label>
           <div><span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Vasca abituale</span><div className="mt-2 grid grid-cols-3 gap-2">{([25, 50, "ow"] as const).map((pool) => <Chip key={pool} selected={profile.pool === pool} onClick={() => setProfile({ ...profile, pool })} className="px-2 font-mono">{pool === "ow" ? "Acque libere" : `${pool} m`}</Chip>)}</div></div>

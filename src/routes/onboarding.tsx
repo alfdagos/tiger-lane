@@ -60,7 +60,6 @@ function OnboardingPage() {
         <div className="mt-9 animate-wave" key={step}>
           {step === 0 && <>
             <p className="font-mono text-xs uppercase tracking-widest text-pool">Prima bracciata</p><h1 className="mt-2 font-display text-5xl font-bold sm:text-6xl">Chi c’è in corsia?</h1><p className="mt-3 text-sm text-muted-foreground">Useremo queste informazioni per calibrare volumi e recuperi.</p>
-            <div className="mt-8"><label htmlFor="name" className="mb-2 block text-sm font-semibold">Come ti chiami?</label><input id="name" value={profile.name} onChange={(event) => patch({ name: event.target.value })} className="min-h-14 w-full rounded-[14px] border border-tile bg-deck px-4 text-lg" /></div>
             <p className="mb-3 mt-7 text-sm font-semibold">Il tuo livello</p><div className="grid grid-cols-2 gap-2 sm:grid-cols-4">{LEVELS.map((level) => <Chip key={level.value} selected={profile.level === level.value} onClick={() => patch({ level: level.value })}>{level.label}</Chip>)}</div>
             <p className="mb-3 mt-7 text-sm font-semibold">Che tipo di atleta sei?</p><div className="flex flex-wrap gap-2">{ATHLETE_TYPES.map((type) => <Chip key={type.value} selected={profile.type === type.value} onClick={() => patch({ type: type.value })}>{type.label}</Chip>)}</div>
           </>}
@@ -83,7 +82,7 @@ function OnboardingPage() {
         </div>
         <div className="mt-10 flex gap-3 pb-8">
           {step > 0 && <button type="button" onClick={() => setStep((current) => current - 1)} className="flex min-h-16 items-center justify-center gap-2 rounded-[14px] border border-tile bg-deck px-5 font-semibold"><ArrowLeft className="h-5 w-5" />Indietro</button>}
-          {step < 3 ? <button type="button" onClick={next} className="flex min-h-16 flex-1 items-center justify-center gap-2 rounded-[14px] bg-pool px-6 font-display text-2xl font-bold text-abyss">Continua<ArrowRight className="h-6 w-6" /></button> : <button type="button" onClick={finish} disabled={!profile.name.trim()} className="flex min-h-16 flex-1 items-center justify-center gap-2 rounded-[14px] bg-pool px-6 font-display text-2xl font-bold text-abyss disabled:opacity-50"><Check className="h-6 w-6" />Entra in corsia</button>}
+          {step < 3 ? <button type="button" onClick={next} className="flex min-h-16 flex-1 items-center justify-center gap-2 rounded-[14px] bg-pool px-6 font-display text-2xl font-bold text-abyss">Continua<ArrowRight className="h-6 w-6" /></button> : <button type="button" onClick={finish} className="flex min-h-16 flex-1 items-center justify-center gap-2 rounded-[14px] bg-pool px-6 font-display text-2xl font-bold text-abyss"><Check className="h-6 w-6" />Entra in corsia</button>}
         </div>
       </div>
     </div>

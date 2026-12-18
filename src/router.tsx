@@ -10,21 +10,23 @@ export const getRouter = () => {
   const router = createRouter({
     routeTree,
     context: { queryClient },
-    rewrite: basepath
+    ...(basepath
       ? {
-          input: ({ url }) => {
-            if (url.pathname === basepath) url.pathname = "/";
-            else if (url.pathname.startsWith(`${basepath}/`)) {
-              url.pathname = url.pathname.slice(basepath.length);
-            }
-            return url;
-          },
-          output: ({ url }) => {
-            url.pathname = `${basepath}${url.pathname}`;
-            return url;
+          rewrite: {
+            input: ({ url }: { url: URL }) => {
+              if (url.pathname === basepath) url.pathname = "/";
+              else if (url.pathname.startsWith(`${basepath}/`)) {
+                url.pathname = url.pathname.slice(basepath.length);
+              }
+              return url;
+            },
+            output: ({ url }: { url: URL }) => {
+              url.pathname = `${basepath}${url.pathname}`;
+              return url;
+            },
           },
         }
-      : undefined,
+      : {}),
     scrollRestoration: true,
     // Lets Query own freshness; set caching defaults on the QueryClient, not the router.
     defaultPreloadStaleTime: 0,
