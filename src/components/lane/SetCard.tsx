@@ -24,10 +24,11 @@ export function SetCard({ set, pool, units = "m", onEdit, onDrill, live = false 
             <p className="font-mono text-lg font-bold tracking-tight text-foreground sm:text-xl">
               {set.reps} <span className="text-pool">×</span> {set.distance} <span className="text-pool-light">{set.stroke}</span>
               <span className="ml-2 font-normal text-muted-foreground">@ {fmtTime(set.sendOff)}</span>
+              <span className="workout-print-rest">Rec. {set.restSec}″</span>
             </p>
             <ZoneBadge zone={set.zone} />
           </div>
-          <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
+          <div className="workout-set-meta mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
             <span className="font-mono text-pool-light">{fmtDist(total, units)}</span>
             <span className="inline-flex items-center gap-1"><Repeat2 className="h-3.5 w-3.5" />{laps} {laps === 1 ? "vasca" : "vasche"} / rip.</span>
             <span>Rip. {set.restSec}″</span>

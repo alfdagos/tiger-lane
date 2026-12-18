@@ -95,7 +95,7 @@ function WorkoutDetailPage() {
           <h1 className="mt-4 font-display text-5xl font-bold leading-none sm:text-6xl">{workout.title}</h1>
           <p className="mt-3 text-sm text-muted-foreground">Vasca {workout.params.pool} m · RPE target {workout.params.rpe}/10 · CSS {fmtTime(workout.params.cssPer100)}/100m</p>
           <div className="mt-6 grid grid-cols-3 gap-2 sm:max-w-xl"><Metric label="Totale" value={fmtDist(workout.totalDistance, state.settings.units)} /><Metric label="Durata stimata" value={fmtDuration(workout.estDurationSec)} /><Metric label="Carico" value={String(workout.load)} detail="punti" /></div>
-          <div className="mt-6"><IntensityBar workout={workout} /></div>
+          <div className="workout-intensity mt-6"><IntensityBar workout={workout} /></div>
           <div className="workout-actions mt-6 grid grid-cols-2 gap-2 sm:flex">
             <Link to="/vasca/$id" params={{ id: workout.id }} className="col-span-2 inline-flex min-h-14 items-center justify-center gap-2 rounded-[14px] bg-pool px-6 font-display text-xl font-bold text-abyss hover:bg-pool-light sm:flex-1"><Play className="h-5 w-5" fill="currentColor" />Avvia</Link>
             <button type="button" onClick={() => { updateWorkout({ ...workout, saved: !workout.saved }); toast.success(workout.saved ? "Rimosso dalle schede salvate" : "Scheda salvata"); }} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[14px] border border-tile bg-tile/30 px-4 text-sm font-semibold">{workout.saved ? <Check className="h-4 w-4 text-kelp" /> : <Save className="h-4 w-4" />}{workout.saved ? "Salvata" : "Salva"}</button>
