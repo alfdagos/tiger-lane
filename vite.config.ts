@@ -9,10 +9,25 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+const pagesBasePath = process.env.VITE_BASE_PATH;
+
 export default defineConfig({
+  vite: {
+    base: pagesBasePath || "/",
+  },
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
+    ...(pagesBasePath
+      ? {
+          spa: {
+            enabled: true,
+            maskPath: pagesBasePath.replace(/\/$/, "") || "/",
+            prerender: { outputPath: "/index.html" },
+          },
+        }
+      : {}),
   },
+  ...(pagesBasePath ? { nitro: false } : {}),
 });

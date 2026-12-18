@@ -22,3 +22,7 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Deploy to GitHub Pages
+
+The `Deploy to GitHub Pages` workflow publishes the static app when changes are pushed to `main` (or when started manually from the Actions tab). In the repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions**.
